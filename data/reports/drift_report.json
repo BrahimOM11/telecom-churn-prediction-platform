@@ -1,0 +1,49 @@
+{
+  "generated_at_utc": "2026-12-29T14:47:56.530654+00:00",
+  "test": "kolmogorov_smirnov",
+  "alpha_threshold": 0.05,
+  "reference_rows": 5000,
+  "current_rows": 800,
+  "drift_detected": true,
+  "drifted_features": [
+    "monthly_charges_mad",
+    "support_tickets_3m"
+  ],
+  "features": {
+    "tenure_months": {
+      "ks_statistic": 0.0167,
+      "p_value": 0.988946,
+      "reference_mean": 26.49,
+      "current_mean": 26.27,
+      "drift_detected": false
+    },
+    "monthly_charges_mad": {
+      "ks_statistic": 0.0747,
+      "p_value": 0.000858,
+      "reference_mean": 262.42,
+      "current_mean": 275.82,
+      "drift_detected": true
+    },
+    "total_charges_mad": {
+      "ks_statistic": 0.02945,
+      "p_value": 0.577343,
+      "reference_mean": 6919.4,
+      "current_mean": 6744.26,
+      "drift_detected": false
+    },
+    "support_tickets_3m": {
+      "ks_statistic": 0.06235,
+      "p_value": 0.00897,
+      "reference_mean": 1.51,
+      "current_mean": 1.74,
+      "drift_detected": true
+    },
+    "data_usage_gb": {
+      "ks_statistic": 0.02435,
+      "p_value": 0.798446,
+      "reference_mean": 40.94,
+      "current_mean": 40.55,
+      "drift_detected": false
+    }
+  }
+}

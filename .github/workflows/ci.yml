@@ -1,0 +1,44 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate-train-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate synthetic telecom dataset
+        run: python src/generate_data.py
+
+      - name: Validate data quality and business rules
+        run: python src/validate_data.py
+
+      - name: Train churn model and track metrics in MLflow
+        run: python src/train.py
+
+      - name: Run drift monitoring check
+        run: python src/drift_monitor.py
+
+      - name: Run unit and integration tests
+        run: pytest -v
+
+      - name: Verify Dockerfile syntax / build
+        run: docker build --no-cache -t telecom-churn-api:ci .
